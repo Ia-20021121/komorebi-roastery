@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOMOREBI ROASTERY — 木漏れ日の焙煎所</title>
+<meta name="description" content="KOMOREBI ROASTERYは、産地の個性を丁寧に焼き上げるスペシャルティ・コーヒー焙煎所。シングルオリジンの豆と、一杯のための時間をお届けします。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===================== Tokens（design-tokens.md 正本） ===================== */
+:root{
+  --cream:#F4ECE1; --paper:#FBF6EE; --sand:#EBE0D1;
+  --espresso:#241710; --bean:#3E2618; --ink:#2A1A12; --muted:#7C6B5C; --line:#E0D3C2;
+  --accent:#C2552B; --accent-ink:#A4421F; --caramel:#D9A066; --paper-ink:#E9DDCD;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+  --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+  --r-1:10px; --r-2:16px; --r-3:26px; --r-full:999px;
+  --shadow-1:0 2px 8px rgba(36,23,16,.06); --shadow-2:0 30px 60px -24px rgba(36,23,16,.34);
+
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  --serif:'Fraunces',Georgia,'Hiragino Mincho ProN',serif;
+  --maxw:1240px; --dur:.25s; --ease:cubic-bezier(.2,.7,.2,1); --fade:.6s;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul{list-style:none}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--bean);font-optical-sizing:auto}
+h1{font-size:clamp(2.8rem,1.6rem + 5.4vw,6rem);line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.2rem);line-height:1.08;letter-spacing:-.015em}
+h3{font-size:clamp(1.2rem,1.05rem + 0.6vw,1.5rem);line-height:1.3;font-weight:500}
+p{color:var(--ink)}
+
+.container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--s-6)}
+.section{padding-block:var(--s-10);position:relative}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+  display:inline-flex;align-items:center;gap:var(--s-3)}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+.lead{font-size:clamp(1.08rem,1rem + 0.5vw,1.35rem);line-height:1.6;color:var(--muted)}
+.head{max-width:660px;margin-bottom:var(--s-8)}
+.head.center{margin-inline:auto;text-align:center}
+.head .eyebrow{margin-bottom:var(--s-4)}
+.head h2{margin-bottom:var(--s-4)}
+
+.skip-link{position:absolute;left:var(--s-4);top:-60px;z-index:300;background:var(--espresso);color:#fff;
+  padding:var(--s-3) var(--s-5);border-radius:var(--r-1);transition:top var(--dur) var(--ease)}
+.skip-link:focus{top:var(--s-4)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  padding:var(--s-3) var(--s-6);border-radius:var(--r-full);font-weight:600;font-size:.96rem;
+  border:1px solid transparent;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),
+  border-color var(--dur) var(--ease),transform var(--dur) var(--ease);will-change:transform}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-ghost{border-color:var(--line);color:var(--bean)}
+.btn-ghost:hover{border-color:var(--bean);background:var(--paper)}
+.btn-lg{padding:var(--s-4) var(--s-7);font-size:1rem}
+.arrow{transition:transform var(--dur) var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+.on-dark .btn-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.on-dark .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.07)}
+
+/* Scroll progress */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--caramel));z-index:250}
+
+/* Custom cursor */
+.cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent);
+  pointer-events:none;z-index:260;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s,opacity .2s;mix-blend-mode:multiply;opacity:0}
+.cursor.is-link{width:46px;height:46px;background:rgba(194,85,43,.18)}
+body.cursor-on{cursor:none}
+@media (pointer:coarse){.cursor{display:none}body.cursor-on{cursor:auto}}
+
+/* Header */
+.header{position:fixed;top:0;left:0;width:100%;z-index:200;padding-block:var(--s-5);transition:background var(--dur) var(--ease),padding var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.header.scrolled{background:rgba(244,236,225,.86);backdrop-filter:saturate(140%) blur(10px);padding-block:var(--s-3);box-shadow:0 1px 0 var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.4rem;letter-spacing:-.01em;color:#fff;display:flex;align-items:center;gap:var(--s-3);transition:color var(--dur) var(--ease)}
+.brand .mark{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--caramel),var(--accent) 70%);box-shadow:var(--shadow-1)}
+.header.scrolled .brand{color:var(--bean)}
+.nav-links{display:flex;align-items:center;gap:var(--s-7)}
+.nav-links a{font-size:.95rem;color:#fff;position:relative;padding-block:var(--s-1);transition:color var(--dur) var(--ease)}
+.header.scrolled .nav-links a{color:var(--ink)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1.5px;width:0;background:var(--accent);transition:width var(--dur) var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:var(--s-4)}
+.nav-toggle{display:none;width:46px;height:46px;border-radius:var(--r-1);border:1px solid rgba(255,255,255,.4);align-items:center;justify-content:center}
+.header.scrolled .nav-toggle{border-color:var(--line)}
+.nav-toggle .bars{position:relative;width:20px;height:13px}
+.nav-toggle .bars span{position:absolute;left:0;width:100%;height:1.8px;background:#fff;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.header.scrolled .nav-toggle .bars span{background:var(--bean)}
+.nav-toggle .bars span:nth-child(1){top:0}.nav-toggle .bars span:nth-child(2){top:5.5px}.nav-toggle .bars span:nth-child(3){top:11px}
+
+/* Drawer (mobile) */
+.drawer{position:fixed;inset:0;z-index:210;visibility:hidden}
+.drawer__scrim{position:absolute;inset:0;background:rgba(36,23,16,.5);opacity:0;transition:opacity var(--dur) var(--ease)}
+.drawer__panel{position:absolute;top:0;right:0;height:100%;width:min(86vw,360px);background:var(--paper);
+  box-shadow:var(--shadow-2);transform:translateX(100%);transition:transform .34s var(--ease);
+  display:flex;flex-direction:column;gap:var(--s-5);padding:var(--s-8) var(--s-6)}
+.drawer.open{visibility:visible}
+.drawer.open .drawer__scrim{opacity:1}
+.drawer.open .drawer__panel{transform:none}
+.drawer__panel a{font-family:var(--serif);font-size:1.3rem;color:var(--bean)}
+.drawer__close{align-self:flex-end;font-size:.9rem;color:var(--muted)}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:clip;color:#fff}
+.hero__bg{position:absolute;inset:-8% 0;z-index:-2;background-color:var(--bean);
+  background-image:linear-gradient(180deg,rgba(36,23,16,.2),rgba(36,23,16,.55) 60%,rgba(36,23,16,.85)),
+  url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1600&auto=format&fit=crop');
+  background-size:cover;background-position:center;will-change:transform}
+.hero__inner{padding-block:var(--s-10) var(--s-9);width:100%}
+.hero h1{color:#fff;margin-bottom:var(--s-5)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln > span{display:block;transform:translateY(110%);animation:rise .9s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) > span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3) > span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero .lead{color:rgba(255,255,255,.86);max-width:46ch;margin-bottom:var(--s-7)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--s-4)}
+.scroll-cue{position:absolute;left:50%;bottom:var(--s-6);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--s-2);color:rgba(255,255,255,.8);font-size:.7rem;letter-spacing:.3em}
+.scroll-cue .ln{width:1px;height:50px;background:rgba(255,255,255,.4);position:relative;overflow:hidden}
+.scroll-cue .ln::after{content:"";position:absolute;top:-50px;left:0;width:100%;height:50px;background:var(--caramel);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{top:-50px}60%,100%{top:50px}}
+/* steam */
+.steam{position:absolute;right:8%;bottom:18%;width:60px;height:120px;z-index:-1;opacity:.5}
+.steam span{position:absolute;bottom:0;width:8px;height:8px;border-radius:50%;background:#fff;filter:blur(4px);animation:steam 4s linear infinite}
+.steam span:nth-child(2){left:18px;animation-delay:1.2s}
+.steam span:nth-child(3){left:34px;animation-delay:2.1s}
+@keyframes steam{0%{transform:translateY(0) scale(1);opacity:0}20%{opacity:.7}100%{transform:translateY(-110px) scale(2.4);opacity:0}}
+
+/* Marquee */
+.marquee{background:var(--espresso);color:var(--paper-ink);padding-block:var(--s-5);overflow:hidden;border-block:1px solid rgba(255,255,255,.06)}
+.marquee__track{display:flex;gap:var(--s-7);width:max-content;animation:scrollx 26s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee span{font-family:var(--serif);font-size:clamp(1.3rem,1rem + 1.4vw,2rem);white-space:nowrap;display:inline-flex;align-items:center;gap:var(--s-7)}
+.marquee span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* Story */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-9);align-items:center}
+.story-figure{position:relative;border-radius:var(--r-3);overflow:hidden;box-shadow:var(--shadow-2);aspect-ratio:4/5}
+.story-figure .img{position:absolute;inset:-12% 0;background-color:var(--bean);
+  background-image:url('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=1100&auto=format&fit=crop');
+  background-size:cover;background-position:center;will-change:transform}
+.story-figure .badge{position:absolute;left:var(--s-5);bottom:var(--s-5);background:var(--paper);color:var(--bean);
+  border-radius:var(--r-2);padding:var(--s-4) var(--s-5);box-shadow:var(--shadow-1);font-size:.85rem}
+.story-figure .badge b{font-family:var(--serif);font-size:1.6rem;display:block}
+.story-text p{color:var(--muted);margin-bottom:var(--s-5)}
+.story-text .lead{color:var(--ink)}
+.sign{font-family:var(--serif);font-size:1.4rem;color:var(--bean);margin-top:var(--s-6)}
+
+/* Origins (horizontal scroll) */
+.origins{background:var(--sand)}
+.rail{display:flex;gap:var(--s-5);overflow-x:auto;scroll-snap-type:x mandatory;padding-block:var(--s-3) var(--s-6);
+  margin-inline:calc(-1 * var(--s-6));padding-inline:var(--s-6);scrollbar-width:thin}
+.rail::-webkit-scrollbar{height:8px}
+.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:var(--r-full)}
+.origin{scroll-snap-align:start;flex:0 0 clamp(260px,72vw,340px);background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--r-3);overflow:hidden;box-shadow:var(--shadow-1);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.origin:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+.origin .ph{height:200px;background-color:var(--bean);background-size:cover;background-position:center}
+.origin .body{padding:var(--s-5) var(--s-5) var(--s-6)}
+.origin .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--s-3)}
+.origin .country{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.origin .price{font-family:var(--serif);color:var(--bean)}
+.origin h3{margin-bottom:var(--s-3)}
+.origin p{font-size:.92rem;color:var(--muted)}
+.origin .notes{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
+.origin .notes span{font-size:.74rem;background:var(--sand);color:var(--bean);padding:4px 10px;border-radius:var(--r-full)}
+.rail-hint{display:flex;align-items:center;gap:var(--s-3);color:var(--muted);font-size:.85rem;margin-top:var(--s-4)}
+.rail-hint .track{width:60px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.rail-hint .track::after{content:"";position:absolute;left:0;top:0;height:100%;width:30px;background:var(--accent);animation:hint 2.4s var(--ease) infinite}
+@keyframes hint{0%{left:-30px}100%{left:60px}}
+
+/* Brewing */
+.brew-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
+.brew{padding:var(--s-7) var(--s-6);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-2);position:relative}
+.brew .n{font-family:var(--serif);font-size:3rem;color:var(--caramel);line-height:1;display:block;margin-bottom:var(--s-4)}
+.brew h3{margin-bottom:var(--s-3)}
+.brew p{color:var(--muted);font-size:.95rem}
+
+/* Numbers */
+.numbers{background:var(--espresso);color:#fff}
+.numbers h2{color:#fff}.numbers .lead{color:var(--paper-ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-6);margin-top:var(--s-8)}
+.stat{border-top:2px solid rgba(255,255,255,.16);padding-top:var(--s-5)}
+.stat b{font-family:var(--serif);font-size:clamp(2.4rem,1.6rem + 2.4vw,3.6rem);color:var(--caramel);display:block;font-variant-numeric:tabular-nums;line-height:1}
+.stat span{color:var(--paper-ink);font-size:.92rem;margin-top:var(--s-3);display:block}
+
+/* Menu (tabs) */
+.tablist{display:inline-flex;flex-wrap:wrap;gap:var(--s-2);background:var(--sand);border:1px solid var(--line);padding:6px;border-radius:var(--r-full);margin-bottom:var(--s-7)}
+.tab{padding:var(--s-3) var(--s-6);border-radius:var(--r-full);font-weight:500;color:var(--muted);transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.tab[aria-selected="true"]{background:var(--paper);color:var(--bean);box-shadow:var(--shadow-1)}
+.tabpanel[hidden]{display:none}
+.menu-list{display:grid;gap:var(--s-2)}
+.menu-item{display:grid;grid-template-columns:1fr auto;gap:var(--s-4);align-items:baseline;padding:var(--s-5) 0;border-bottom:1px dashed var(--line)}
+.menu-item h3{font-weight:500}
+.menu-item .desc{color:var(--muted);font-size:.92rem;grid-column:1/-1;margin-top:2px}
+.menu-item .price{font-family:var(--serif);font-size:1.2rem;color:var(--accent);white-space:nowrap}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:200px;gap:var(--s-4)}
+.tile{position:relative;border-radius:var(--r-2);overflow:hidden;background-color:var(--bean);box-shadow:var(--shadow-1);
+  transform-style:preserve-3d;transition:box-shadow var(--dur) var(--ease)}
+.tile .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s var(--ease)}
+.tile:hover{box-shadow:var(--shadow-2)}
+.tile:hover .img{transform:scale(1.08)}
+.tile figcaption{position:absolute;left:var(--s-4);bottom:var(--s-4);color:#fff;font-family:var(--serif);font-size:1.1rem;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.tile:hover figcaption{opacity:1;transform:none}
+.tile.t1{grid-column:span 3;grid-row:span 2}
+.tile.t2{grid-column:span 3}
+.tile.t3{grid-column:span 2}
+.tile.t4{grid-column:span 1}
+.tile.t5{grid-column:span 3}
+.tile.t6{grid-column:span 3}
+
+/* FAQ */
+.faq{max-width:840px;margin-inline:auto}
+.acc{border:1px solid var(--line);border-radius:var(--r-2);background:var(--paper);margin-bottom:var(--s-3);overflow:clip}
+.acc-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);text-align:left;
+  padding:var(--s-5) var(--s-6);font-weight:600;font-size:1.05rem;color:var(--bean)}
+.acc-trigger .pm{position:relative;width:16px;height:16px;flex:none}
+.acc-trigger .pm::before,.acc-trigger .pm::after{content:"";position:absolute;background:var(--accent);transition:transform var(--dur) var(--ease)}
+.acc-trigger .pm::before{top:7px;left:0;width:16px;height:2px}
+.acc-trigger .pm::after{left:7px;top:0;width:2px;height:16px}
+.acc-trigger[aria-expanded="true"] .pm::after{transform:scaleY(0)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s var(--ease)}
+.acc-panel.open{grid-template-rows:1fr}
+.acc-panel .inner{overflow:hidden}
+.acc-panel p{padding:0 var(--s-6) var(--s-5);color:var(--muted)}
+
+/* CTA + Contact */
+.cta{background:var(--bean);color:#fff;border-radius:var(--r-3);overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr}
+.cta__copy{padding:var(--s-9)}
+.cta__copy h2{color:#fff;margin-bottom:var(--s-4)}
+.cta__copy p{color:var(--paper-ink);margin-bottom:var(--s-6);max-width:42ch}
+.cta__media{background-color:var(--espresso);background-image:url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1100&auto=format&fit=crop');background-size:cover;background-position:center;min-height:300px}
+.form{display:grid;gap:var(--s-4);margin-top:var(--s-2)}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}
+.field{display:grid;gap:var(--s-2)}
+.field label{font-size:.86rem;color:var(--paper-ink)}
+.field .req{color:var(--caramel);margin-left:2px}
+.field input,.field select,.field textarea{font:inherit;color:#fff;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.2);border-radius:var(--r-1);padding:var(--s-3) var(--s-4);transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.5)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--caramel);box-shadow:0 0 0 3px rgba(217,160,102,.22)}
+.field select option{color:var(--ink)}
+.form .note{font-size:.82rem;color:var(--paper-ink);margin-top:var(--s-2)}
+
+/* Footer */
+.footer{background:var(--espresso);color:var(--paper-ink);padding-block:var(--s-9) var(--s-7)}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--s-7)}
+.footer .brand{color:#fff;margin-bottom:var(--s-4)}
+.footer p{color:var(--paper-ink);font-size:.92rem;max-width:34ch}
+.footer h4{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel);margin-bottom:var(--s-4);font-weight:600}
+.footer-col a{display:block;color:var(--paper-ink);padding-block:var(--s-2);font-size:.93rem}
+.footer-col a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-8);
+  padding-top:var(--s-5);border-top:1px solid rgba(255,255,255,.12);font-size:.85rem}
+
+/* Fade-in */
+[data-fade]{opacity:0;transform:translateY(20px);transition:opacity var(--fade) var(--ease),transform var(--fade) var(--ease)}
+[data-fade].in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:980px){
+  .story-grid{grid-template-columns:1fr;gap:var(--s-7)}
+  .story-figure{order:-1;max-width:520px}
+  .brew-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+  .cta__media{min-height:220px;order:-1}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  .tile.t1,.tile.t2,.tile.t3,.tile.t4,.tile.t5,.tile.t6{grid-column:span 1;grid-row:span 1}
+  .tile.t1{grid-column:span 2}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  :root{--s-10:84px;--s-9:64px}
+  .nav-links,.nav-right .btn{display:none}
+  .nav-toggle{display:inline-flex}
+  .stats{grid-template-columns:1fr 1fr}
+  .form .row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .menu-item{grid-template-columns:1fr}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  [data-fade]{opacity:1!important;transform:none!important}
+  .hero h1 .ln > span{transform:none!important}
+  .cursor{display:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a class="brand" href="#" aria-label="KOMOREBI ROASTERY ホーム"><span class="mark" aria-hidden="true"></span>KOMOREBI</a>
+    <nav class="nav-links" aria-label="メインナビゲーション">
+      <a href="#story">物語</a>
+      <a href="#origins">産地の豆</a>
+      <a href="#menu">メニュー</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary" href="#contact">予約・注文<span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="ナビゲーション">
+    <button class="drawer__close" data-close>閉じる</button>
+    <a href="#story" data-close>物語</a>
+    <a href="#origins" data-close>産地の豆</a>
+    <a href="#menu" data-close>メニュー</a>
+    <a href="#faq" data-close>FAQ</a>
+    <a class="btn btn-primary" href="#contact" data-close>予約・注文<span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__bg" id="heroBg" data-parallax="0.18" aria-hidden="true"></div>
+    <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="container hero__inner">
+      <span class="eyebrow" style="color:var(--caramel)">Single Origin Coffee Roastery</span>
+      <h1>
+        <span class="ln"><span>木漏れ日の、</span></span>
+        <span class="ln"><span>一杯を焙煎する。</span></span>
+      </h1>
+      <p class="lead">産地の個性を見極め、豆ごとに焼き分ける。KOMOREBIは、時間をかけて淹れる価値のある一杯を、あなたの暮らしへ。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#origins">豆を見る<span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost btn-lg" href="#story" style="color:#fff;border-color:rgba(255,255,255,.4)">物語を読む</a>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><span class="ln"></span></div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee">
+      <span>SINGLE ORIGIN</span><span>SLOW ROASTED</span><span>HAND DRIP</span><span>SEASONAL</span><span>SMALL BATCH</span>
+      <span>SINGLE ORIGIN</span><span>SLOW ROASTED</span><span>HAND DRIP</span><span>SEASONAL</span><span>SMALL BATCH</span>
+    </div>
+  </div>
+
+  <!-- Story -->
+  <section class="section" id="story">
+    <div class="container story-grid">
+      <figure class="story-figure" data-fade>
+        <div class="img" data-parallax="0.12" aria-hidden="true" role="img" aria-label="焙煎したばかりのコーヒー豆"></div>
+        <figcaption class="badge"><b>2011</b>創業／焙煎ひとすじ</figcaption>
+      </figure>
+      <div class="story-text">
+        <span class="eyebrow" data-fade>Our Story</span>
+        <h2 data-fade>火加減は、<br>豆との対話。</h2>
+        <p class="lead" data-fade>同じ豆はひとつとしてありません。その日の湿度、生豆の水分、目指す味。私たちは数値だけでなく、香りと音で焙煎の頂点を探ります。</p>
+        <p data-fade>小さなバッチで、焼きたてを。届くころに最も美味しい状態になるよう、ローストの深さと鮮度を一杯のために設計しています。流行ではなく、毎日飲み続けられる素直な味わいを大切に。</p>
+        <p class="sign" data-fade>— Roaster, 環 珈介</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Origins (horizontal scroll) -->
+  <section class="section origins" id="origins">
+    <div class="container">
+      <div class="head" data-fade>
+        <span class="eyebrow">Single Origins</span>
+        <h2>産地から、選ぶ。</h2>
+        <p class="lead">季節ごとに最も良い状態の生豆を厳選。横にスクロールしてご覧ください。</p>
+      </div>
+      <div class="rail" tabindex="0" role="group" aria-label="シングルオリジンの豆（横スクロール）" data-fade>
+        <article class="origin">
+          <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=800&auto=format&fit=crop')"></div>
+          <div class="body">
+            <div class="row"><span class="country">Ethiopia</span><span class="price">¥1,680</span></div>
+            <h3>イルガチェフェ G1</h3>
+            <p>華やかな花の香りと、紅茶のような余韻。浅煎り。</p>
+            <div class="notes"><span>ジャスミン</span><span>レモン</span><span>紅茶</span></div>
+          </div>
+        </article>
+        <article class="origin">
+          <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=800&auto=format&fit=crop')"></div>
+          <div class="body">
+            <div class="row"><span class="country">Colombia</span><span class="price">¥1,480</span></div>
+            <h3>ウィラ スプレモ</h3>
+            <p>キャラメルの甘さとバランスの良い酸。中煎り。</p>
+            <div class="notes"><span>キャラメル</span><span>オレンジ</span><span>ナッツ</span></div>
+          </div>
+        </article>
+        <article class="origin">
+          <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1442550528053-c431ecb55509?q=80&w=800&auto=format&fit=crop')"></div>
+          <div class="body">
+            <div class="row"><span class="country">Guatemala</span><span class="price">¥1,580</span></div>
+            <h3>アンティグア</h3>
+            <p>チョコレートのコクとスパイス感。中深煎り。</p>
+            <div class="notes"><span>ビターチョコ</span><span>黒糖</span><span>スパイス</span></div>
+          </div>
+        </article>
+        <article class="origin">
+          <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1459755486867-b55449bb39ff?q=80&w=800&auto=format&fit=crop')"></div>
+          <div class="body">
+            <div class="row"><span class="country">Kenya</span><span class="price">¥1,780</span></div>
+            <h3>ニエリ AA</h3>
+            <p>ブラックカラントの果実味と力強い後味。浅中煎り。</p>
+            <div class="notes"><span>カシス</span><span>トマト</span><span>ワイン</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="rail-hint" aria-hidden="true"><span class="track"></span>ドラッグまたはスワイプでスクロール</p>
+    </div>
+  </section>
+
+  <!-- Brewing -->
+  <section class="section" id="brew">
+    <div class="container">
+      <div class="head center" data-fade>
+        <span class="eyebrow">How to Brew</span>
+        <h2>おいしさは、3つの手順で。</h2>
+      </div>
+      <div class="brew-grid">
+        <div class="brew" data-fade><span class="n" aria-hidden="true">01</span><h3>量る</h3><p>豆15g・湯250g。比率を決めると、毎回の味が安定します。</p></div>
+        <div class="brew" data-fade><span class="n" aria-hidden="true">02</span><h3>蒸らす</h3><p>少量の湯で30秒。豆全体を均一に湿らせ、ガスを抜きます。</p></div>
+        <div class="brew" data-fade><span class="n" aria-hidden="true">03</span><h3>注ぐ</h3><p>中心から円を描くように、2〜3投。3分前後で落としきります。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="section numbers">
+    <div class="container">
+      <div class="head" data-fade>
+        <span class="eyebrow" style="color:var(--caramel)">By the Numbers</span>
+        <h2>積み重ねた、焙煎の時間。</h2>
+        <p class="lead">数字はすべてデモ用の架空値です。</p>
+      </div>
+      <div class="stats">
+        <div class="stat" data-fade><b data-count="14" data-suffix="年">0</b><span>焙煎ひとすじ</span></div>
+        <div class="stat" data-fade><b data-count="38" data-suffix="">0</b><span>取り扱う産地数</span></div>
+        <div class="stat" data-fade><b data-count="52000" data-suffix="+">0</b><span>お届けした袋数</span></div>
+        <div class="stat" data-fade><b data-count="4.9" data-suffix="/5">0</b><span>平均レビュー評価</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu (tabs) -->
+  <section class="section" id="menu" style="background:var(--sand)">
+    <div class="container">
+      <div class="head" data-fade>
+        <span class="eyebrow">Menu</span>
+        <h2>店頭の一杯。</h2>
+      </div>
+      <div data-fade>
+        <div class="tablist" role="tablist" aria-label="メニューの切り替え">
+          <button class="tab" role="tab" id="m-tab-1" aria-controls="m-1" aria-selected="true">エスプレッソ</button>
+          <button class="tab" role="tab" id="m-tab-2" aria-controls="m-2" aria-selected="false" tabindex="-1">フィルター</button>
+          <button class="tab" role="tab" id="m-tab-3" aria-controls="m-3" aria-selected="false" tabindex="-1">豆を買う</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="m-1" aria-labelledby="m-tab-1" tabindex="0">
+          <div class="menu-list">
+            <div class="menu-item"><h3>エスプレッソ</h3><span class="price">¥450</span><p class="desc">日替わりブレンドの一杯。濃密なクレマと甘い余韻。</p></div>
+            <div class="menu-item"><h3>カプチーノ</h3><span class="price">¥580</span><p class="desc">きめ細かいフォームと、まろやかなミルクの調和。</p></div>
+            <div class="menu-item"><h3>カフェラテ</h3><span class="price">¥600</span><p class="desc">ミルクの甘みを生かした、毎日飲みたいバランス。</p></div>
+          </div>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="m-2" aria-labelledby="m-tab-2" tabindex="0" hidden>
+          <div class="menu-list">
+            <div class="menu-item"><h3>本日のハンドドリップ</h3><span class="price">¥650</span><p class="desc">日替わりのシングルオリジンを一杯ずつ。</p></div>
+            <div class="menu-item"><h3>コールドブリュー</h3><span class="price">¥620</span><p class="desc">12時間かけて水出し。すっきりとクリーン。</p></div>
+            <div class="menu-item"><h3>カフェオレ</h3><span class="price">¥640</span><p class="desc">深煎りのコクとミルクをたっぷりと。</p></div>
+          </div>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="m-3" aria-labelledby="m-tab-3" tabindex="0" hidden>
+          <div class="menu-list">
+            <div class="menu-item"><h3>シングルオリジン 200g</h3><span class="price">¥1,480〜</span><p class="desc">お好みの産地を、焼きたてで。挽き方を選べます。</p></div>
+            <div class="menu-item"><h3>季節のブレンド 200g</h3><span class="price">¥1,380</span><p class="desc">その時季に一番おいしい組み合わせを。</p></div>
+            <div class="menu-item"><h3>定期便（月2袋）</h3><span class="price">¥2,600</span><p class="desc">毎月変わる2種を、送料込みでお届け。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="head center" data-fade>
+        <span class="eyebrow">Gallery</span>
+        <h2>焙煎所の、風景。</h2>
+      </div>
+      <div class="gallery" data-fade>
+        <figure class="tile t1" data-tilt><div class="img" style="background-image:url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=1000&auto=format&fit=crop')"></div><figcaption>焙煎機の前で</figcaption></figure>
+        <figure class="tile t2" data-tilt><div class="img" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=900&auto=format&fit=crop')"></div><figcaption>一杯を淹れる</figcaption></figure>
+        <figure class="tile t3" data-tilt><div class="img" style="background-image:url('https://images.unsplash.com/photo-1463797221720-6b07e6426c24?q=80&w=700&auto=format&fit=crop')"></div><figcaption>生豆を選ぶ</figcaption></figure>
+        <figure class="tile t4" data-tilt><div class="img" style="background-image:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=600&auto=format&fit=crop')"></div><figcaption>香りを確かめる</figcaption></figure>
+        <figure class="tile t5" data-tilt><div class="img" style="background-image:url('https://images.unsplash.com/photo-1453614512568-c4024d13c247?q=80&w=900&auto=format&fit=crop')"></div><figcaption>店内の時間</figcaption></figure>
+        <figure class="tile t6" data-tilt><div class="img" style="background-image:url('https://images.unsplash.com/photo-1506372023823-741c83b836fe?q=80&w=900&auto=format&fit=crop')"></div><figcaption>焼きたてを包む</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background:var(--paper);border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="head center" data-fade>
+        <span class="eyebrow">FAQ</span>
+        <h2>よくあるご質問</h2>
+      </div>
+      <div class="faq" data-fade>
+        <div class="acc"><h3 style="font:inherit"><button class="acc-trigger" aria-expanded="false" aria-controls="f1" id="fb1">豆の挽き方は選べますか？<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="f1" role="region" aria-labelledby="fb1"><div class="inner"><p>はい。豆のまま／ペーパー用／フレンチプレス用など、抽出器具に合わせてお選びいただけます。鮮度のため豆のままがおすすめです。</p></div></div></div>
+        <div class="acc"><h3 style="font:inherit"><button class="acc-trigger" aria-expanded="false" aria-controls="f2" id="fb2">どのくらい日持ちしますか？<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="f2" role="region" aria-labelledby="fb2"><div class="inner"><p>焙煎日から約1か月を目安に、おいしくお召し上がりいただけます。開封後は密閉して、なるべく早めにどうぞ。</p></div></div></div>
+        <div class="acc"><h3 style="font:inherit"><button class="acc-trigger" aria-expanded="false" aria-controls="f3" id="fb3">定期便の変更・解約は？<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="f3" role="region" aria-labelledby="fb3"><div class="inner"><p>マイページからいつでも変更・スキップ・解約が可能です。次回発送日の3日前までにお手続きください。</p></div></div></div>
+        <div class="acc"><h3 style="font:inherit"><button class="acc-trigger" aria-expanded="false" aria-controls="f4" id="fb4">店舗で試飲できますか？<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="f4" role="region" aria-labelledby="fb4"><div class="inner"><p>もちろんです。店頭では日替わりのシングルオリジンをご用意しています。お気軽にスタッフへお声がけください。</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta on-dark" data-fade>
+        <div class="cta__copy">
+          <span class="eyebrow" style="color:var(--caramel)">Reserve / Order</span>
+          <h2 style="margin-top:var(--s-4)">席の予約も、豆の注文も。</h2>
+          <p>ご来店のご予約、定期便のご相談はこちらから。1営業日以内にご連絡します。（※デモのため送信は行われません）</p>
+          <form class="form" novalidate aria-label="予約・注文フォーム">
+            <div class="row">
+              <div class="field"><label for="c-name">お名前<span class="req" aria-hidden="true">*</span></label><input id="c-name" name="name" type="text" autocomplete="name" required placeholder="山田 太郎"></div>
+              <div class="field"><label for="c-tel">電話番号</label><input id="c-tel" name="tel" type="tel" autocomplete="tel" placeholder="090-0000-0000"></div>
+            </div>
+            <div class="field"><label for="c-email">メールアドレス<span class="req" aria-hidden="true">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required placeholder="taro@example.com"></div>
+            <div class="field"><label for="c-type">ご用件</label>
+              <select id="c-type" name="type"><option>席の予約</option><option>豆の注文</option><option>定期便の相談</option><option>その他</option></select>
+            </div>
+            <div class="field"><label for="c-msg">メッセージ</label><textarea id="c-msg" name="message" rows="3" placeholder="ご希望の日時や内容をご記入ください"></textarea></div>
+            <button class="btn btn-primary btn-lg" type="submit" style="width:100%">送信する<span class="arrow" aria-hidden="true">&rarr;</span></button>
+            <p class="note" id="formNote" role="status">※ 検証用のデモフォームです。送信は行われません。</p>
+          </form>
+        </div>
+        <div class="cta__media" role="img" aria-label="淹れたてのコーヒー"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="font-size:1.3rem"><span class="mark" aria-hidden="true"></span>KOMOREBI</div>
+        <p>木漏れ日のような一杯を。産地の個性を丁寧に焼き上げる、スペシャルティ・コーヒー焙煎所。</p>
+      </div>
+      <nav class="footer-col" aria-label="メニュー"><h4>Shop</h4><a href="#origins">産地の豆</a><a href="#menu">メニュー</a><a href="#contact">定期便</a></nav>
+      <nav class="footer-col" aria-label="情報"><h4>About</h4><a href="#story">物語</a><a href="#brew">淹れ方</a><a href="#gallery">ギャラリー</a></nav>
+      <nav class="footer-col" aria-label="その他"><h4>Info</h4><a href="#faq">FAQ</a><a href="#contact">お問い合わせ</a><a href="#">アクセス</a></nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 KOMOREBI ROASTERY（架空のデモサイト）</span>
+      <span>営業 8:00–19:00 / 不定休</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <div style="background:var(--accent);color:#fff;text-align:center;padding:12px 16px;font-size:.9rem">
+    JavaScriptが無効のため一部の演出は簡易表示になりますが、内容はすべてご覧いただけます。
+  </div>
+  <style>
+    [data-fade]{opacity:1!important;transform:none!important}
+    .hero h1 .ln > span{transform:none!important}
+    .acc-panel{grid-template-rows:1fr!important}
+    .tabpanel[hidden]{display:block!important}
+    .tablist{display:none}
+    .cursor,.progress{display:none}
+  </style>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer:fine)').matches;
+
+  /* Header scrolled */
+  var header = document.getElementById('header');
+  /* Progress bar */
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var y = window.scrollY;
+    header.classList.toggle('scrolled', y > 40);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h>0 ? (y/h*100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* Drawer: aria + focus trap + Esc */
+  var drawer = document.getElementById('drawer');
+  var toggle = document.getElementById('navToggle');
+  function drawerItems(){ return drawer.querySelectorAll('a,button'); }
+  function openDrawer(){
+    drawer.classList.add('open'); toggle.setAttribute('aria-expanded','true');
+    document.body.style.overflow='hidden';
+    var items=drawerItems(); if(items.length) items[0].focus();
+    document.addEventListener('keydown', onKey);
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open'); toggle.setAttribute('aria-expanded','false');
+    document.body.style.overflow=''; document.removeEventListener('keydown', onKey); toggle.focus();
+  }
+  function onKey(e){
+    if(e.key==='Escape'){ closeDrawer(); return; }
+    if(e.key==='Tab'){
+      var items=Array.prototype.slice.call(drawerItems()).filter(function(el){return el.offsetParent!==null;});
+      if(!items.length) return;
+      var first=items[0], last=items[items.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  }
+  toggle.addEventListener('click', openDrawer);
+  drawer.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', closeDrawer); });
+
+  /* Fade-in (once, stagger) */
+  var fades=document.querySelectorAll('[data-fade]');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(entries,obs){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var el=en.target, sibs=el.parentElement?el.parentElement.querySelectorAll(':scope > [data-fade]'):[el];
+        var idx=Array.prototype.indexOf.call(sibs,el);
+        el.style.transitionDelay=Math.min(idx,6)*70+'ms';
+        el.classList.add('in'); obs.unobserve(el);
+      });
+    },{threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+    fades.forEach(function(el){ io.observe(el); });
+  } else { fades.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* Count up */
+  function countUp(el){
+    var target=parseFloat(el.getAttribute('data-count'))||0, suffix=el.getAttribute('data-suffix')||'';
+    var dec=(String(target).split('.')[1]||'').length, dur=1500, start=null;
+    function fmt(v){ return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+    function step(ts){ if(start===null)start=ts; var p=Math.min((ts-start)/dur,1); var e=1-Math.pow(1-p,3);
+      el.textContent=fmt(target*e)+suffix; if(p<1)requestAnimationFrame(step); else el.textContent=fmt(target)+suffix; }
+    requestAnimationFrame(step);
+  }
+  var counters=document.querySelectorAll('[data-count]');
+  if('IntersectionObserver' in window && !reduce){
+    var io2=new IntersectionObserver(function(entries,obs){ entries.forEach(function(en){ if(en.isIntersecting){ countUp(en.target); obs.unobserve(en.target);} }); },{threshold:0.6});
+    counters.forEach(function(el){ io2.observe(el); });
+  } else { counters.forEach(function(el){ el.textContent=(parseFloat(el.getAttribute('data-count'))||0).toLocaleString('en-US')+(el.getAttribute('data-suffix')||''); }); }
+
+  /* Tabs (roving tabindex + keyboard) */
+  document.querySelectorAll('[role="tablist"]').forEach(function(tablist){
+    var tabs=Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    function select(tab,focus){
+      tabs.forEach(function(t){ var s=(t===tab); t.setAttribute('aria-selected',s?'true':'false'); t.tabIndex=s?0:-1;
+        var p=document.getElementById(t.getAttribute('aria-controls')); if(p)p.hidden=!s; });
+      if(focus) tab.focus();
+    }
+    tabs.forEach(function(tab,i){
+      tab.addEventListener('click',function(){ select(tab,false); });
+      tab.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); select(tabs[(i+1)%tabs.length],true); }
+        else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); select(tabs[(i-1+tabs.length)%tabs.length],true); }
+        else if(e.key==='Home'){ e.preventDefault(); select(tabs[0],true); }
+        else if(e.key==='End'){ e.preventDefault(); select(tabs[tabs.length-1],true); }
+      });
+    });
+  });
+
+  /* Accordion */
+  document.querySelectorAll('.acc-trigger').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var ex=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',String(!ex));
+      var p=document.getElementById(btn.getAttribute('aria-controls')); if(p)p.classList.toggle('open',!ex);
+    });
+  });
+
+  /* Dummy form */
+  document.querySelectorAll('form').forEach(function(form){
+    form.addEventListener('submit',function(e){ e.preventDefault();
+      var n=form.querySelector('#formNote'); if(n)n.textContent='デモのため送信は行われません。ありがとうございます。'; });
+  });
+
+  /* Origins: drag to scroll */
+  var rail=document.querySelector('.rail');
+  if(rail){
+    var down=false,sx=0,sl=0;
+    rail.addEventListener('pointerdown',function(e){ down=true; sx=e.clientX; sl=rail.scrollLeft; rail.setPointerCapture(e.pointerId); });
+    rail.addEventListener('pointermove',function(e){ if(!down)return; rail.scrollLeft=sl-(e.clientX-sx); });
+    rail.addEventListener('pointerup',function(){ down=false; });
+    rail.addEventListener('pointercancel',function(){ down=false; });
+  }
+
+  /* ---- rAF-driven effects (disabled for reduced motion) ---- */
+  if(!reduce){
+    /* Parallax */
+    var px=document.querySelectorAll('[data-parallax]');
+    var ticking=false;
+    function applyParallax(){
+      var vh=window.innerHeight;
+      px.forEach(function(el){
+        var r=el.getBoundingClientRect(); var center=r.top + r.height/2; var off=(center - vh/2);
+        var sp=parseFloat(el.getAttribute('data-parallax'))||0.1;
+        el.style.transform='translate3d(0,'+(-off*sp).toFixed(1)+'px,0)';
+      });
+      ticking=false;
+    }
+    window.addEventListener('scroll',function(){ if(!ticking){ requestAnimationFrame(applyParallax); ticking=true; } },{passive:true});
+    applyParallax();
+
+    /* Tilt cards */
+    if(fine){
+      document.querySelectorAll('[data-tilt]').forEach(function(card){
+        var rx=0,ry=0,tx=0,ty=0,raf=null;
+        function loop(){ rx+=(tx-rx)*0.15; ry+=(ty-ry)*0.15;
+          card.style.transform='perspective(700px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+          if(Math.abs(tx-rx)>0.05||Math.abs(ty-ry)>0.05){ raf=requestAnimationFrame(loop);} else {raf=null;} }
+        card.addEventListener('mousemove',function(e){ var r=card.getBoundingClientRect();
+          var px2=(e.clientX-r.left)/r.width-0.5, py2=(e.clientY-r.top)/r.height-0.5;
+          ty=px2*8; tx=-py2*8; if(!raf)raf=requestAnimationFrame(loop); });
+        card.addEventListener('mouseleave',function(){ tx=0;ty=0; if(!raf)raf=requestAnimationFrame(loop); });
+      });
+    }
+
+    /* Magnetic primary buttons */
+    if(fine){
+      document.querySelectorAll('.btn-primary').forEach(function(btn){
+        var cx=0,cy=0,tx=0,ty=0,raf=null;
+        function loop(){ cx+=(tx-cx)*0.2; cy+=(ty-cy)*0.2; btn.style.transform='translate('+cx.toFixed(2)+'px,'+cy.toFixed(2)+'px)';
+          if(Math.abs(tx-cx)>0.1||Math.abs(ty-cy)>0.1){ raf=requestAnimationFrame(loop);} else {raf=null;} }
+        btn.addEventListener('mousemove',function(e){ var r=btn.getBoundingClientRect();
+          tx=(e.clientX-(r.left+r.width/2))*0.2; ty=(e.clientY-(r.top+r.height/2))*0.3; if(!raf)raf=requestAnimationFrame(loop); });
+        btn.addEventListener('mouseleave',function(){ tx=0;ty=0; if(!raf)raf=requestAnimationFrame(loop); });
+      });
+    }
+
+    /* Custom cursor */
+    if(fine){
+      var cursor=document.getElementById('cursor');
+      document.body.classList.add('cursor-on');
+      var cx2=window.innerWidth/2,cy2=window.innerHeight/2,mx=cx2,my=cy2;
+      window.addEventListener('mousemove',function(e){ mx=e.clientX; my=e.clientY; cursor.style.opacity='1'; });
+      (function loop(){ cx2+=(mx-cx2)*0.2; cy2+=(my-cy2)*0.2; cursor.style.left=cx2+'px'; cursor.style.top=cy2+'px'; requestAnimationFrame(loop); })();
+      document.querySelectorAll('a,button,[data-tilt],.rail').forEach(function(el){
+        el.addEventListener('mouseenter',function(){ cursor.classList.add('is-link'); });
+        el.addEventListener('mouseleave',function(){ cursor.classList.remove('is-link'); });
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
